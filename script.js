@@ -1,40 +1,159 @@
+/* IMPORTANT: Replace this with your existing deployed Google Apps Script URL ending in /exec. */
+const RSVP_URL = 'PASTE_YOUR_EXISTING_APPS_SCRIPT_EXEC_URL_HERE';
+
 const song = document.getElementById('song');
-const music = document.getElementById('music');
+const musicButton = document.getElementById('music');
 
-if (song && music) {
-    music.onclick = async () => {
-        if (!song.paused) {
-            song.pause();
-            music.textContent = '♫';
-            return;
-        }
-
-        try {
-            await song.play();
-            music.textContent = 'Ⅱ';
-        } catch {
-            alert('Музыка жүктелмеді');
-        }
-    };
+if (song && musicButton) {
+  musicButton.addEventListener('click', async () => {
+    if (!song.paused) {
+      song.pause();
+      musicButton.textContent = '♫';
+      musicButton.setAttribute('aria-label', 'Музыканы қосу');
+      return;
+    }
+    try {
+      await song.play();
+      musicButton.textContent = 'Ⅱ';
+      musicButton.setAttribute('aria-label', 'Музыканы тоқтату');
+    } catch (error) {
+      console.error('Audio playback failed:', error);
+      alert('Музыканы қосу мүмкін болмады. music.mp3 файлын тексеріңіз.');
+    }
+  });
 }
-const calendar=document.querySelector('#calendar');['Дс','Сс','Ср','Бс','Жм','Сб','Жс',...Array.from({length:28},(_,i)=>i+1)].forEach(n=>{const d=document.createElement('div');d.textContent=n;if(n===5)d.className='selected';calendar.append(d)});function tick(){let s=Math.max(0,Math.floor((new Date('2027-02-05T19:00:00+05:00')-Date.now())/1000));const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];document.querySelector('#count').innerHTML=values.map((v,i)=>`<div><strong>${String(v).padStart(2,'0')}</strong><small>${['күн','сағат','минут','секунд'][i]}</small></div>`).join('')}tick();setInterval(tick,1000);if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('section:not(.hero)').forEach(s=>{s.classList.add('reveal');io.observe(s)})}
 
-const RSVP_URL = 'https://script.google.com/macros/s/AKfycbzB0957Q_y5RRrLEgVgF9szk_Pgok-oxAsWFgrb3W3ioSBBUxHFkxviCptfnPkwY33B/exec';
-const form = document.querySelector('#rsvp-form'), statusText = document.querySelector('#rsvp-status'), submit = form.querySelector('button');
-let pending = null, timeout;
-form.addEventListener('submit', e => {
- e.preventDefault();
- if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RSVP_URL)) {statusText.textContent='Google Sheets әлі қосылмаған.';return;}
- pending = crypto.randomUUID();
- const data = new FormData(form); data.set('requestId',pending);
- const post = document.createElement('form'); post.method='POST';post.action=RSVP_URL;post.target='rsvp-target';post.hidden=true;
- for(const [key,value] of data){const input=document.createElement('input');input.name=key;input.value=value;post.append(input);}
- document.body.append(post);submit.disabled=true;statusText.textContent='Жіберілуде…';post.submit();post.remove();
- timeout=setTimeout(()=>{pending=null;submit.disabled=false;statusText.textContent='Жауап расталмады. Қайта жібермес бұрын ұйымдастырушыға хабарласыңыз.';},30000);
-});
-window.addEventListener('message',e=>{
- if(!/^https:\/\/([a-z0-9-]+\.)?googleusercontent\.com$/.test(e.origin)&&e.origin!=='https://script.google.com')return;
- if(!pending||e.data?.requestId!==pending)return;
- clearTimeout(timeout);pending=null;submit.disabled=false;
- if(e.data.ok){form.reset();statusText.textContent='Рақмет! Жауабыңыз қабылданды.';}else{statusText.textContent='Қате орын алды. Қайта көріңіз.';}
-});
+/* A browser allows music after a visitor taps a button. */
+const openInvite = document.querySelector('.open-invite');
+if (openInvite && song && musicButton) {
+  openInvite.addEventListener('click', () => {
+    if (song.paused) {
+      song.play().then(() => {
+        musicButton.textContent = 'Ⅱ';
+        musicButton.setAttribute('aria-label', 'Музыканы тоқтату');
+      }).catch(() => {
+        /* The top music button remains available if autoplay is blocked. */
+      });
+    }
+  });
+}
+
+/* February 2027 calendar: starts on Monday; highlight February 5. */
+const calendar = document.getElementById('calendar');
+if (calendar) {
+  const weekdays = ['Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб', 'Жс'];
+  weekdays.forEach((day) => {
+    const cell = document.createElement('div');
+    cell.className = 'weekday';
+    cell.textContent = day;
+    calendar.appendChild(cell);
+  });
+  for (let day = 1; day <= 28; day += 1) {
+    const cell = document.createElement('div');
+    cell.textContent = String(day);
+    if (day === 5) {
+      cell.className = 'selected';
+      cell.setAttribute('aria-label', '5 ақпан — мерейтой');
+    }
+    calendar.appendChild(cell);
+  }
+}
+
+/* Event time is Almaty time (UTC+5): 5 February 2027, 19:00. */
+const countdown = document.getElementById('count');
+const eventDate = new Date('2027-02-05T19:00:00+05:00');
+function updateCountdown() {
+  if (!countdown) return;
+  const remaining = Math.max(0, Math.floor((eventDate.getTime() - Date.now()) / 1000));
+  const values = [
+    Math.floor(remaining / 86400),
+    Math.floor((remaining % 86400) / 3600),
+    Math.floor((remaining % 3600) / 60),
+    remaining % 60
+  ];
+  const labels = ['күн', 'сағат', 'минут', 'секунд'];
+  countdown.replaceChildren();
+  values.forEach((value, index) => {
+    const box = document.createElement('div');
+    const number = document.createElement('strong');
+    const label = document.createElement('small');
+    number.textContent = String(value).padStart(2, '0');
+    label.textContent = labels[index];
+    box.append(number, label);
+    countdown.appendChild(box);
+  });
+}
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
+
+/* RSVP form submits to Google Apps Script through a hidden iframe. */
+const form = document.getElementById('rsvp-form');
+const statusText = document.getElementById('rsvp-status');
+const responseFrame = document.getElementById('rsvp-target');
+
+if (form && statusText && responseFrame) {
+  const submitButton = form.querySelector('button[type="submit"]');
+  let pendingRequestId = null;
+  let timeoutId = null;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RSVP_URL)) {
+      statusText.textContent = 'Google Apps Script сілтемесін script.js ішіне енгізіңіз.';
+      return;
+    }
+
+    const requestId = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
+    pendingRequestId = requestId;
+
+    const payload = new FormData(form);
+    payload.set('requestId', requestId);
+    if (!payload.has('wish')) payload.set('wish', '');
+
+    const postForm = document.createElement('form');
+    postForm.method = 'POST';
+    postForm.action = RSVP_URL;
+    postForm.target = 'rsvp-target';
+    postForm.hidden = true;
+
+    for (const [key, value] of payload.entries()) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = String(value);
+      postForm.appendChild(input);
+    }
+
+    document.body.appendChild(postForm);
+    submitButton.disabled = true;
+    statusText.textContent = 'Жауабыңыз жіберілуде…';
+    postForm.submit();
+    postForm.remove();
+
+    window.clearTimeout(timeoutId);
+    timeoutId = window.setTimeout(() => {
+      if (pendingRequestId !== requestId) return;
+      pendingRequestId = null;
+      submitButton.disabled = false;
+      statusText.textContent = 'Жауап расталмады. Google Sheets кестесін тексеріп, қайта көріңіз.';
+    }, 30000);
+  });
+
+  window.addEventListener('message', (event) => {
+    const data = event.data;
+    if (!data || typeof data !== 'object' || data.requestId !== pendingRequestId) return;
+    window.clearTimeout(timeoutId);
+    pendingRequestId = null;
+    submitButton.disabled = false;
+
+    if (data.ok) {
+      form.reset();
+      statusText.textContent = 'Рақмет! Жауабыңыз қабылданды.';
+    } else {
+      statusText.textContent = 'Қате орын алды. Кейінірек қайта көріңіз.';
+    }
+  });
+}
