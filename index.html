@@ -1,141 +1,109 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="kk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Марат • 50 жас</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Марат • 50 жас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <button id="music" class="music-button" type="button" aria-label="Музыканы қосу">♫</button>
+  <audio id="song" src="music.mp3" loop preload="auto"></audio>
 
-    <button id="music" aria-label="Музыка">♫</button>
-    <audio id="song" src="music.mp3" loop preload="auto"></audio>
+  <main>
+    <section class="hero" aria-label="Мараттың 50 жас мерейтойы">
+      <div class="hero-frame" aria-hidden="true"></div>
+      <p class="hero-date">05 · 02 · 2027</p>
+      <div class="ornament ornament-light" aria-hidden="true">❦</div>
+      <p class="eyebrow">МЕРЕЙТОЙҒА ШАҚЫРУ</p>
+      <h1>Марат</h1>
+      <p class="hero-age">50</p>
+      <p class="hero-years">Ж А С</p>
+      <a class="open-invite" href="#invite">Шақыруды ашу <span>↓</span></a>
+    </section>
 
-    <div class="ambient" aria-hidden="true"></div>
+    <section id="invite" class="invite-section">
+      <div class="invite-top-ornament" aria-hidden="true">❦</div>
+      <p class="salutation">Құрметті</p>
 
-    <main>
+      <div class="family-frame">
+        <p class="family-list">
+          Ағайын-туыс, бауырлар,<br>
+          нағашы-жиен, бөлелер,<br>
+          құда-жекжат, дос-жарандар,<br>
+          әріптестер мен көршілер!
+        </p>
+      </div>
 
-        <!-- Басты экран -->
-        <section class="hero">
-            <div class="hero-frame" aria-hidden="true"></div>
+      <div class="invite-divider" aria-hidden="true">✧　❦　✧</div>
 
-            <span class="date-label">05 · 02 · 2027</span>
-            <div class="ornament">❦</div>
+      <p class="invite-intro">Сіздерді</p>
+      <p class="highlight-name">Мараттың</p>
+      <p class="invite-copy">
+        50 жас мерейтойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+      </p>
+      <p class="invite-signature">Марат &amp; Айша</p>
+    </section>
 
-            <p>МЕРЕЙТОЙҒА ШАҚЫРУ</p>
-            <h1>Марат</h1>
-            <div class="age">50</div>
-            <p>Ж А С</p>
+    <section class="date-section">
+      <div class="section-ornament" aria-hidden="true">❦</div>
+      <small class="eyebrow">КЕЗДЕСЕТІН КҮН</small>
+      <h2>5 ақпан 2027</h2>
+      <p class="event-time">Жұма · 19:00</p>
+      <div id="calendar" class="calendar" aria-label="Ақпан 2027 күнтізбесі"></div>
+      <div id="count" class="count" aria-live="off"></div>
+      <a class="action-link" href="event.ics" download>Күнтізбеге қосу</a>
+    </section>
 
-            <a href="#invite">Шақыруды ашу <b>↓</b></a>
-        </section>
+    <section class="venue">
+      <div class="section-ornament" aria-hidden="true">❦</div>
+      <small class="eyebrow">МЕКЕНЖАЙЫМЫЗ</small>
+      <h2>Tomiris Grand Hall</h2>
+      <p>Мичурина ауылы<br>Восточная көшесі, 69а</p>
+      <a class="action-link" href="https://2gis.kz/search/Tomiris%20Grand%20Hall" target="_blank" rel="noopener">2GIS арқылы ашу ↗</a>
+    </section>
 
-        <!-- Шақыру мәтіні -->
-        <section id="invite">
-            <p class="salutation">Құрметті</p>
+    <section class="hosts">
+      <div class="section-ornament" aria-hidden="true">❦</div>
+      <small class="eyebrow">ТОЙ ИЕЛЕРІ</small>
+      <h2 class="hosts-names">Марат &amp; Айша</h2>
+      <p>Сіздерді асыға күтеміз!</p>
+    </section>
 
-            <p>
-                Ағайын-туыс, бауырлар, нағашы-жиен,
-                бөлелер, құда-жекжат, дос-жарандар,
-                әріптестер мен көршілер!
-            </p>
+    <section id="rsvp" class="rsvp-section">
+      <div class="section-ornament" aria-hidden="true">❦</div>
+      <small class="eyebrow">ҚОНАҚТАРҒА</small>
+      <h2>Тойға келуіңізді растаңыз</h2>
+      <form id="rsvp-form">
+        <label for="guest-name">Аты-жөніңіз</label>
+        <input id="guest-name" name="name" required maxlength="100" placeholder="Аты-жөніңіз">
 
-            <p>
-                Сіздерді <span class="highlight-name">Мараттың</span>
-50 жас мерейтойына арналған ақ дастарханымыздың
-қадірлі қонағы болуға шақырамыз!
-            </p>
+        <label for="attendance">Тойға келесіз бе?</label>
+        <select id="attendance" name="attendance" required>
+          <option value="yes">Иә, келемін</option>
+          <option value="two">Жұбайыммен келемін</option>
+          <option value="no">Өкінішке орай, келе алмаймын</option>
+        </select>
 
-            <div class="ornament"></div>
-        </section>
+        <input type="hidden" name="wish" value="">
+        <button type="submit" class="submit-button">Жіберу</button>
+        <p id="rsvp-status" role="status"></p>
+      </form>
+      <iframe name="rsvp-target" id="rsvp-target" hidden title="RSVP"></iframe>
+    </section>
 
-        <!-- Күні мен уақыты -->
-        <section class="date-section">
-            <small>КЕЗДЕСЕТІН КҮН</small>
-            <h2>5 ақпан 2027</h2>
-            <p>Жұма · 19:00</p>
+    <footer class="site-footer">
+      <div class="section-ornament" aria-hidden="true">❦</div>
+      МАРАТ · 50 ЖАС
+      <p>05 · 02 · 2027</p>
+    </footer>
+  </main>
 
-            <div id="calendar"></div>
-            <div id="count" class="count"></div>
-
-            <a href="event.ics" download>
-                Күнтізбеге қосу
-            </a>
-        </section>
-
-        <!-- Мекенжай -->
-        <section class="venue">
-            <small>МЕКЕНЖАЙЫМЫЗ</small>
-            <h2>Tomiris Grand Hall</h2>
-
-            <p>
-                Мичурина ауылы<br>
-                Восточная көшесі, 69а
-            </p>
-
-            <a href="https://2gis.kz/search/Tomiris%20Grand%20Hall"
-               target="_blank"
-               rel="noopener">
-                2GIS арқылы ашу ↗
-            </a>
-        </section>
-
-        <!-- Той иелері -->
-        <section class="hosts">
-            <small>ТОЙ ИЕЛЕРІ</small>
-            <h2>Марат &amp; Айша</h2>
-            <p>Сіздерді асыға күтеміз!</p>
-            <div class="ornament">❦</div>
-        </section>
-
-        <!-- Қонақтардың жауабы -->
-        <section id="rsvp">
-            <small>ҚОНАҚТАРҒА</small>
-            <h2>Тойға келуіңізді растаңыз</h2>
-
-            <form id="rsvp-form">
-
-                <label>
-                    Аты-жөніңіз
-                    <input name="name"
-                           required
-                           maxlength="100"
-                           placeholder="Аты-жөніңіз">
-                </label>
-
-                <label>
-                    Тойға келесіз бе?
-                    <select name="attendance" required>
-                        <option value="yes">Иә, келемін</option>
-                        <option value="two">Жұбайыммен келемін</option>
-                        <option value="no">
-                            Өкінішке орай, келе алмаймын
-                        </option>
-                    </select>
-                
-                <button type="submit">Жіберу</button>
-
-                <p id="rsvp-status" role="status"></p>
-            </form>
-
-            <iframe name="rsvp-target"
-                    id="rsvp-target"
-                    hidden
-                    title="RSVP"></iframe>
-        </section>
-
-        <!-- Соңы -->
-        <footer>
-            МАРАТ · 50 ЖАС
-            <div class="ornament">❦</div>
-            05.02.2027
-        </footer>
-
-    </main>
-
-    <script src="script.js"></script>
-    <script src="effects.js"></script>
-
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>
