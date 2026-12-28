@@ -526,3 +526,24 @@ main { background: #f7f0df; }
   .invite-copy { font-size: clamp(23px, 6.05vw, 26px); line-height: 1.62; }
   .invite-bottom-ornament { width: 164px; height: 72px; margin-top: 35px; }
 }
+
+
+/* Exact reference lettering: Miama Nueva only for these two words. */
+.salutation,
+.highlight-name {
+  font-family: "Miama Nueva", cursive !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  color: #a48753;
+}
+
+/* Keep the look calm: no extra shadow or decorative effects on the lettering. */
+.salutation {
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.highlight-name {
+  letter-spacing: 0;
+  text-shadow: none;
+}
