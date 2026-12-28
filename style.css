@@ -585,3 +585,36 @@ main { background: #f7f0df; }
     font-size: clamp(48px, 13vw, 56px) !important;
   }
 }
+
+
+/* Final typography refinements requested: hosts + smaller highlighted surname */
+.hosts .hosts-names {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: clamp(42px, 10.5vw, 64px) !important;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+
+.invite-section .salutation {
+  font-size: clamp(48px, 12vw, 64px) !important;
+}
+
+.invite-section .highlight-name {
+  font-size: clamp(38px, 9.5vw, 48px) !important;
+  line-height: 1.22;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .hosts .hosts-names {
+    font-size: clamp(40px, 10.5vw, 52px) !important;
+  }
+  .invite-section .salutation {
+    font-size: clamp(46px, 12.5vw, 54px) !important;
+  }
+  .invite-section .highlight-name {
+    font-size: clamp(35px, 9.8vw, 42px) !important;
+  }
+}
