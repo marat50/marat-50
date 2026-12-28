@@ -547,3 +547,41 @@ main { background: #f7f0df; }
   letter-spacing: 0;
   text-shadow: none;
 }
+
+/* Typography adjustment requested: calmer hero name and smaller invitation lettering. */
+.hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(72px, 14vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: #f1e2bc;
+}
+
+/* Reduce only the two calligraphic words in the invitation section. */
+.invite-section .salutation {
+  font-size: clamp(48px, 12vw, 64px) !important;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.invite-section .highlight-name {
+  font-size: clamp(50px, 13vw, 64px) !important;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(68px, 17vw, 82px);
+  }
+  .invite-section .salutation {
+    font-size: clamp(46px, 12.5vw, 56px) !important;
+    margin-top: 118px;
+    margin-bottom: 22px;
+  }
+  .invite-section .highlight-name {
+    font-size: clamp(48px, 13vw, 56px) !important;
+  }
+}
