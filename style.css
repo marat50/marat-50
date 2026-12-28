@@ -388,3 +388,141 @@ h2 {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .motion-ready .motion-item { opacity: 1; transform: none; }
 }
+
+
+/* === Invitation styling restored to the supplied phone reference === */
+:root {
+  --paper: #f7f0df;
+  --paper-warm: #f7f0df;
+  --olive: #a48855;
+  --olive-dark: #554631;
+  --ink: #514431;
+  --gold: #b99b5e;
+  --gold-light: #d9bd7e;
+  --cream: #f8efd9;
+}
+
+body { background: #142c24; }
+main { background: #f7f0df; }
+
+.hero {
+  color: #f7efd9;
+  background: radial-gradient(ellipse at 50% 42%, #3b5036 0%, #293f30 58%, #172e25 100%);
+}
+.hero-frame {
+  border-color: rgba(202,174,111,.92);
+  outline-color: rgba(202,174,111,.4);
+}
+.hero .eyebrow {
+  color: #f7efd9 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.hero h1 { color: #f1e2bc; }
+.hero-age { color: #d7b976; }
+
+.invite-section {
+  min-height: 0;
+  padding: 14px 34px 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: #f7f0df;
+}
+.invite-section::before,
+.invite-section::after { display: none !important; }
+.invite-top-ornament,
+.invite-bottom-ornament {
+  display: block;
+  width: 142px;
+  height: 60px;
+  color: #b99a5d;
+  flex: 0 0 auto;
+}
+.invite-top-ornament { margin: 0 auto; }
+.invite-bottom-ornament {
+  width: 174px;
+  height: 76px;
+  margin: 37px auto 0;
+}
+.invite-top-ornament svg,
+.invite-bottom-ornament svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.salutation,
+.highlight-name {
+  color: #a48753;
+  font-family: "Miama Nueva", "Bodoni MT", "Times New Roman", cursive;
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+.salutation {
+  margin: clamp(112px, 29vw, 142px) 0 24px;
+  font-size: clamp(64px, 17vw, 86px);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+.family-frame {
+  width: 100%;
+  max-width: 610px;
+  padding: 0 2px;
+}
+.family-list {
+  margin: 0;
+  color: #514431;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(23px, 6.1vw, 28px);
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: center;
+}
+.invite-intro {
+  margin: 34px 0 0;
+  color: #514431;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(27px, 7vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.highlight-name {
+  margin: 0 0 12px;
+  font-size: clamp(67px, 17vw, 86px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.invite-copy {
+  width: 100%;
+  max-width: 610px;
+  margin: 0 auto;
+  color: #514431;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(23px, 6.15vw, 29px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .invite-section { padding-left: 60px; padding-right: 60px; }
+  .salutation { margin-top: 142px; }
+  .family-list { font-size: 31px; }
+  .invite-copy { font-size: 31px; }
+}
+
+@media (max-width: 480px) {
+  .invite-section { padding: 14px 34px 60px; }
+  .invite-top-ornament { width: 132px; height: 56px; }
+  .salutation { margin-top: 118px; margin-bottom: 24px; font-size: clamp(64px, 17.2vw, 78px); }
+  .family-frame { padding: 0; }
+  .family-list { font-size: clamp(22px, 6vw, 25px); line-height: 1.62; }
+  .invite-intro { margin-top: 34px; font-size: 29px; }
+  .highlight-name { font-size: clamp(66px, 17.5vw, 78px); margin-bottom: 12px; }
+  .invite-copy { font-size: clamp(23px, 6.05vw, 26px); line-height: 1.62; }
+  .invite-bottom-ornament { width: 164px; height: 72px; margin-top: 35px; }
+}
