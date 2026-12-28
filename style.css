@@ -10,3 +10,22 @@ html{scroll-behavior:smooth}.hero-frame{animation:frameOpen 2.4s cubic-bezier(.2
 @keyframes goldShine{0%{background-position:0% 50%}100%{background-position:250% 50%}}
 @keyframes floatGlow{0%,100%{transform:translate(0,25px) scale(.6);opacity:.12}50%{transform:translate(18px,-65px) scale(1.3);opacity:.95}}
 @keyframes bounceArrow{50%{transform:translateY(6px)}}
+/* Elegant invitation typography */
+
+.salutation {
+    font-family: 'Caveat', cursive;
+    font-size: 64px;
+    font-style: italic;
+    font-weight: 600;
+    color: #a7834c;
+    margin-bottom: 15px;
+}
+
+.highlight-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 700;
+    color: #a7834c;
+    white-space: nowrap;
+}
