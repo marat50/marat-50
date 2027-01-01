@@ -618,3 +618,16 @@ main { background: #f7f0df; }
     font-size: clamp(35px, 9.8vw, 42px) !important;
   }
 }
+
+/* Invitation message size */
+
+.invite-section .invite-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 500;
+    line-height: 1.7;
+    color: #514638;
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: center;
+}
