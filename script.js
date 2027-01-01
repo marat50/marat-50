@@ -1,5 +1,5 @@
 /* IMPORTANT: Replace this with your existing deployed Google Apps Script URL ending in /exec. */
-const RSVP_URL = 'PASTE_YOUR_EXISTING_APPS_SCRIPT_EXEC_URL_HERE';
+const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyo2x6p3xbajX7DIqG-X9kUEDEa6ZNB_cF8d9QdLURV51KaSGy2vTqbV1KjpB1kfOgC/exec';
 
 const song = document.getElementById('song');
 const musicButton = document.getElementById('music');
